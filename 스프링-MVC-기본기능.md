@@ -56,3 +56,50 @@ application.properties에
 * 시스템 아웃 콘솔에만 출력하는 것이 아니라, 파일이나 네트워크 등, 로그를 별도의 위치에 남길 수 있다.  
 특히 파일로 남길 때는 일별, 특정 용량에 따라 로그를 분할하는 것도 가능하다.
 * 성능도 일반 System.out보다 좋다. (내부 버퍼링, 멀티 쓰레드 등등) 그래서 실무에서는 꼭 로그를 사용해야한다.
+
+## 요청 매핑-API 에시
+회원 관리를 HTTP API 로 만든다고 생각하고 매핑을 어떻게 하는지 알아보기
+(실제 데이터가 넘어가는 부분은 생략하고 URL 매핑만)
+
+### 회원 관리 API
+* 회원 목록 조회: GET /users
+* 회원 등록: POST /users
+* 회원 조회: GET /users/{userId}
+* 회원 수정: PATCH /users/{userId}
+* 회원 삭제: DELETE /users/{userId}
+
+
+## HTTP 요청- 기본,헤더 조회
+애노테이션 기반의 스프링 컨트롤러는 다양한 파라미터를 지원한다.
+이번에는 HTTP 헤더 정보를 조회하는 방법을 알아볼려고함  
+* HttpServletRequest
+* HttpServletResponse
+* HttpMethod: HTTP 매서드를 조회한다. `org.springframework.http.HttpMethod`
+* Locale: Locale 정보를 조회한다.
+* `@RequestHeader MultiValueMap<String,String> headerMap`
+   - 특정 HTTP 헤더를 조회한다.
+   - 속성
+       - 필수 값 여부: required
+       - 기본 값 속성: defaultValue
+* @CookieValue(value="myCookie",required=false) String cookie
+   - 특정 쿠키를 조회한다.
+   - 속성
+       - 필수 값 여부: required
+       - 기본 값: defaultValue
+
+`MultiValueMap`  
+* MAP과 유사한데, 하나의 키에 여러 값을 받을 수 있다.
+* HTTP header, HTTP 쿼리 파라미터와 같이 하나의 키에 여러 값을 받을 때 사용한다.
+   - keyA=value1&keyA=value2
+
+MultiValueMap<String, String> map = new LinkedMultiValueMap();  
+map.add("keyA", "value1");  
+map.add("keyA", "value2");  
+//[value1,value2]  
+List<String> values = map.get("keyA");  
+
+### @Slf4j
+다음 코드를 자동으로 생성해서 로그를 선언해준다. 개발자는 편리하게 log라고 사용하면된다.
+private static final org.slf4j.Logger log =  
+org.slf4j.LoggerFactory.getLogger(RequestHeaderController.class);  
+
