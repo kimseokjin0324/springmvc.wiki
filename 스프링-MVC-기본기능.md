@@ -197,5 +197,41 @@ defualtValue는 빈 문자의 경우에도 설정한 기본 값이 적용된다.
    - MultiValueMap(key=[value1,value2,....] ex) (key=userIds, value=[id1,id2])
 파라미터의 값이 1개가 확실하다면 Map 을 사용해도 되지만, 그렇지 않다면 MultiValueMap 을 사용하자.  
 
+## HTTP 요청 파라미터 -@ModelAttributre
+실제 개발을 하면 요청 파라미터를 받아서 필요한 객체를 만들고 그 객체에 값을 넣어주어야함, 보통 다음과 같은 코드를 작성함
+> @RequestParam String username;  
+> @RequestParam int age;  
+> HelloData data = new HelloData();  
+> data.setUsername(username);  
+> data.setAge(age);  
+
+스프링은 이 과정을 완전히 자동화 해주는 @ModelAttribute 기능을 제공함  
+먼저 요청 파라미터를 바인딩 받은 객체를 만들어 줌
+
+* 롬복 @Data는 @Getter, @Setter ,@ToString, @EqualsAndHashCode, @RequiredArgsConstructor를 자동으로 적용해준다.
+
+### @ModelAttribute 적용 - modelAttributeV1
+
+스프링 MVC는 @ModelAttribute가 있으면 다음을 실행함  
+* HelloData 객체를 생성함
+* 요청 파라미터의 이름으로 HelloData 객체의 프로퍼티를 찾는다. 그리고 해당 프로퍼티의 setter를 호출해서 파라미터의 값을 입력(바인딩) 한다. 
+* 예) 파라미터 이름이 username이면 setUsername() 메서드를 찾아서 호출하면서 값을 입력한다.
+
+### 프로퍼티
+객체에 getUsername(), setUsername() 메서드가 있으면, 이 객체는 username이라는 프로퍼티를 가지고 있다.  
+username 프로퍼티의 값을 변경하면 setUsername() 이 호출되고, 조회하면 getUsername()이 호출된다.  
+
+> class HelloData {  
+> getUsername();  
+>  setUsername();  
+> }
+### @ModelAttribute 생략 - modelAttributeV2
+@ModelAttribute는 생략할 수 있다.
+그런데 @RequestParam도 생략할 수 있으니 혼란이 발생할 수있다.  
+
+스프링이 해당 생략시 다음과 같은 규칙을 적용한다.
+* String, int , Integer 같은 단순 타입= @RequestParam
+* 나머지 = @ModelAttribute (argument resolver로 지정해둔 타입 외)  
+
 
 
