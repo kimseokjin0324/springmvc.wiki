@@ -518,3 +518,22 @@ HttpEntity 가 있으면 HttpEntityMethodProcessor (ArgumentResolver)를 사용�
 * HttpMessageConverter
 스프링이 필요한 대부분의 기능을 제공하기 때문에 실제 기능을 확장할 일이 많지는 않다. 기능 확장은WebMvcConfigurer 를 상속 받아서 스프링 빈으로 등록하면 된다.  
 실제 자주 사용하지는 않으니 실제 기능확장이 필요할 때 WebMvcConfigurer 를 검색해보자.
+
+
+## 상품수정
+### 상품 수정 폼 컨트롤러
+#### BasicItemController에 추가
+수정에 필요한 정보를 조회하고, 수정용 폼 뷰를 호출한다.
+#### 상품 수정 폼 뷰
+정적 HTML을 뷰 템플릿(templates)영역으로 복사하고 수정함
+### 상품 수정 개발
+상품 수정은 상품 등록과 전체 프로세스가 유사함
+* GET : /items/{itemId}/edit : 상품 수정 폼
+* POST : /items/{itemId}/edit : 상품 수정 처리
+
+#### 리다이렉트
+상품 수정은 마지막에 뷰 템플릿을 호출하는 대신에 상품 상세 화면으로 이동하도록 리다이렉트를 호출한다.
+* 스프링은 redirect:/... 으로 편리하게 리다이렉트를 지원한다.
+* redirect:/basic/items/{itemId}"
+   - 컨트롤러에 매핑된 @PathBariable의 값은 redirect에도 사용 할 수 있다. 
+   - redirect:/basic/items/{itemId}" -> {itemId}는 @PathVariable Long itemId값을 그대로 사용한다.
