@@ -537,3 +537,19 @@ HttpEntity 가 있으면 HttpEntityMethodProcessor (ArgumentResolver)를 사용�
 * redirect:/basic/items/{itemId}"
    - 컨트롤러에 매핑된 @PathBariable의 값은 redirect에도 사용 할 수 있다. 
    - redirect:/basic/items/{itemId}" -> {itemId}는 @PathVariable Long itemId값을 그대로 사용한다.
+
+## PRG- Post/Redirect/Get
+addItemV1~ addItemV4 에는 심각한 문제가 있음  
+상품을 등록 완료하고 웹 브라우저의 새로고침 버튼을 클릭하면 같은상품이 아이디만 다르고 계속 중복 등록이 된다.  
+#### 이유)POST 등록 후 새로고침
+![](https://ifh.cc/g/7MiGvy.png)  
+웹브라우저의 새로고침은 마지막에 서버에 전송한 데이터를 다시 전송함  
+상품 등록 폼에서 데이터를 입력하고 저장하면 POST /add + 상품 데이터를 서버로 전송함  
+이 상태에서 새로 고침을 또하면 마지막에 전송한 POST /add + 상품 데이터를 서버로 다시 전송함  
+그래서 내용은 같고 ID만 다른 상품데이터가 계속 쌓이게 된다.
+
+#### POST, Redirect GET
+![](https://ifh.cc/g/xtkfbp.png)  
+웹 브라우저의 새로 고침은 마지막에 전송한 데이터를 다시 전송함  
+새로 고침 문제를 해결하려면 상품 저장 후에 뷰 템플릿으로 이동하는 것이 아니라, 상품 상세 화면으로 리다이렉트를 호출하면 된다.  
+웹 브라우저는 리다이렉트의 영향으로 상품 저장 후에 실제 상품 상세 화면으로 다시 이동한다. 따라서 마지막에 호출한 내용이 상품 상세 화면인 GET /items/{id}가 되는것이다. 
